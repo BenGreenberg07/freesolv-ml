@@ -1,0 +1,8 @@
+deepchem
+rdkit
+lazypredict
+scikit-learn
+numpy
+pandas
+matplotlib
+seaborn
