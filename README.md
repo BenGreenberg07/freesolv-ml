@@ -40,7 +40,22 @@ Both pipelines follow the same workflow:
 
 ## Results
 
-Both featurization strategies produce regressors that track the experimental hydration free energies, with gradient boosting (`HistGradientBoostingRegressor`) as the strongest single model. The full results — R² values and predicted-vs-observed plots for both the descriptor and fingerprint approaches — are presented in [`docs/FreeSolv-ML-Presentation.pdf`](docs/FreeSolv-ML-Presentation.pdf).
+Both featurization strategies produce regressors that closely track the experimental hydration free energies, with gradient boosting (`HistGradientBoostingRegressor`) as the strongest single model. On the held-out test set:
+
+| Featurization | Model | Test R² |
+|---------------|-------|:-------:|
+| RDKit descriptors (~200, continuous) | HistGradientBoostingRegressor | **0.878** |
+| Avalon fingerprints (1024-bit, binary) | HistGradientBoostingRegressor | **0.845** |
+
+The continuous physicochemical **descriptors** edged out the binary **fingerprints**, explaining ~88% of the variance in hydration free energy from structure alone.
+
+| Descriptors — Test Set | Fingerprints — Test Set |
+|:---:|:---:|
+| ![Predicted vs observed, descriptors](assets/results_descriptors.png) | ![Predicted vs observed, fingerprints](assets/results_fingerprints.png) |
+
+*Predicted vs. observed hydration free energies; the dashed line is the ideal 1:1 fit.*
+
+The full write-up — methodology, code walkthrough, and discussion — is in [`docs/FreeSolv-ML-Presentation.pdf`](docs/FreeSolv-ML-Presentation.pdf).
 
 ## Running it
 
